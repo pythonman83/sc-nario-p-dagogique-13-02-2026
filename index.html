@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta SEO -->
+    <meta name="description" content="Déroulé pédagogique - Arduino Uno R3 : De Tinkercad à la pratique. Formation Médiateur Numérique 2026 - MODE 83 Draguignan">
+    <meta name="author" content="MODE 83 - Formation Médiateur Numérique">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="fr-FR">
+    <meta name="geo.region" content="FR-83">
+    <meta name="geo.placename" content="Draguignan">
+    
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Déroulé Pédagogique - Arduino Uno R3 - Médiateur Numérique 2026">
+    <meta property="og:description" content="Programme détaillé de la journée de formation Arduino - De la simulation Tinkercad à la réalisation pratique">
+    <meta property="og:locale" content="fr_FR">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#00979D">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Fira+Code:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="shortcut icon" href="favicon.webp" type="image/x-icon">
+
+    <title>Déroulé pédagogique Arduino Uno R3 | Formation Médiateur Numérique 2026 | MODE 83</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================
+         NAVIGATION
+    ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" role="navigation" aria-label="Navigation principale">
+        <div class="container">
+            <a class="navbar-brand" href="#top">
+                <i class="fas fa-microchip me-2"></i>ARDUINO <span style="font-size:0.7em; opacity:0.6;">UNO R3</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#matin">Matin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#apres-midi">Après-midi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bilan">Bilan</a></li>
+                    <li class="nav-item">
+                        <button class="print-btn ms-3" onclick="window.print()" aria-label="Imprimer">
+                            <i class="fas fa-print"></i> Imprimer
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         PROGRESS BAR
+    ============================================ -->
+    <div class="progress-container" role="progressbar" aria-label="Progression de la journée" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="container">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-info">
+                <span id="progressLabel">En attente du début de la formation</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         HERO / HEADER
+    ============================================ -->
+    <header role="banner" id="top">
+        <div class="hero-orb hero-orb--cyan" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb--orange" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb--pink" aria-hidden="true"></div>
+
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        FORMATION Médiateur Numérique 2026
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Déroulé pédagogique</span><br>
+                        <span style="font-size: 0.55em; color: var(--text-secondary); letter-spacing: 4px;">Arduino Uno R3 — De Tinkercad à la pratique</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Programme complet de la journée de formation : <br> Découverte de l'Arduino, simulation sur Tinkercad, montage réel et programmation de votre première LED clignotante.
+                    </p>
+                    <div class="hero-meta">
+                        <div class="hero-meta-item">
+                            <i class="fas fa-calendar-alt" style="color: var(--neon-cyan);"></i>
+                            <span id="heroDate">2026</span>
+                        </div>
+                        <div class="hero-meta-item">
+                            <i class="fas fa-clock" style="color: var(--accent-orange);"></i>
+                            9h00 — 17h00
+                        </div>
+                        <div class="hero-meta-item">
+                            <i class="fas fa-map-marker-alt" style="color: var(--neon-pink);"></i>
+                            MODE 83, Draguignan
+                        </div>
+                        <div class="hero-meta-item">
+                            <i class="fas fa-users" style="color: var(--success-green);"></i>
+                            Stagiaires Médiateur Numérique
+                        </div>
+                    </div>
+                    <a href="#matin" class="hero-cta">
+                        <i class="fas fa-rocket"></i>
+                        <span>Découvrir le programme</span>
+                    </a>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="hero-clock">
+                        <div class="clock-display" id="liveClock">--:--</div>
+                        <div class="clock-date" id="liveDate"></div>
+                        <div class="clock-status" id="clockStatus">
+                            <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
+                            <span id="clockStatusText">Chargement...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT
+    ============================================ -->
+    <main role="main">
+
+        <!-- ======== MATINÉE ======== -->
+        <section role="region" id="matin" aria-label="Programme du matin">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag" style="font-size: 1.1rem;">
+                        <i class="fas fa-sun"></i> MATINÉE
+                    </div>
+                    <h2 class="section-title">Programme du matin</h2>
+                    <p class="section-subtitle" style="font-size: 1.2rem;">Découverte théorique et premières manipulations virtuelles</p>
+                </div>
+
+                <div class="timeline-wrapper">
+
+                    <!-- SESSION 1 -->
+                    <article class="timeline-block" role="article" data-start="09:00" data-end="10:30">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="session-card">
+                            <div class="session-header">
+                                <div>
+                                    <div class="session-time"><i class="fas fa-clock me-2"></i>09h00 — 10h30</div>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="session-duration"><i class="fas fa-hourglass-half"></i> 1h30</span>
+                                    <span class="session-type theory"><i class="fas fa-book-open"></i> Théorie</span>
+                                </div>
+                            </div>
+                            <h3 class="session-title"><i class="fas fa-rocket me-2" style="color: var(--accent-orange);"></i>Accueil & introduction au monde Arduino</h3>
+                            <p class="session-description" style="font-size: 1.1rem;">
+                                Accueil des stagiaires, présentation des objectifs de la journée et plongée dans l'univers Arduino. <br> Découverte de l'histoire fascinante de cette plateforme née en Italie, de ses fondateurs visionnaires, et de la révolution qu'elle a provoquée dans le monde du prototypage électronique et du mouvement maker.
+                            </p>
+                            <div class="session-objectives">
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Comprendre pourquoi Arduino est accessible, open source et universel
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Connaître l'histoire : de 2005 (Ivrea, Italie) à aujourd'hui
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Identifier les fondateurs : Banzi, Cuartielles, Igoe, Martino, Mellis
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Découvrir l'évolution : Arduino Uno → Uno R3 → gamme actuelle
+                                </div>
+                                <div class="objective-item"style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Appréhender le rôle du médiateur numérique face à l'Arduino
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    S'immerger dans la communauté mondiale : 30M+ cartes vendues
+                                </div>
+                            </div>
+                            <div class="session-tools" style="font-size: 1rem;">
+                                <span class="tool-tag">📽️ Vidéoprojecteur</span>
+                                <span class="tool-tag">🌐 Site arduino.cc</span>
+                                <span class="tool-tag">📋 Support de cours</span>
+                                <span class="tool-tag">💬 Échanges interactifs</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PAUSE 1 -->
+                    <div class="timeline-block" data-start="10:30" data-end="10:45">
+                        <div class="timeline-node" aria-hidden="true" style="border-color: var(--pause-purple);"></div>
+                        <div class="pause-card">
+                            <div class="pause-icon">
+                                <i class="fas fa-mug-hot"></i>
+                            </div>
+                            <div class="pause-info">
+                                <h4>PAUSE — 10h30 à 10h45</h4>
+                                <p style="font-size: 1rem;">15 minutes de pause — Détente et échanges informels ☕</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SESSION 2 -->
+                    <article class="timeline-block" role="article" data-start="10:45" data-end="12:30">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="session-card">
+                            <div class="session-header">
+                                <div>
+                                    <div class="session-time"><i class="fas fa-clock me-2"></i>10h45 — 12h30</div>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="session-duration"><i class="fas fa-hourglass-half"></i> 1h45</span>
+                                    <span class="session-type practice"><i class="fas fa-laptop-code"></i> Pratique guidée</span>
+                                </div>
+                            </div>
+                            <h3 class="session-title"><i class="fas fa-flask me-2" style="color: var(--neon-cyan);"></i>Tinkercad & composants essentiels</h3>
+                            <p class="session-description" style="font-size: 1.1rem;">
+                                Découverte du simulateur Tinkercad — votre laboratoire virtuel gratuit. <br> Création de compte, navigation dans l'interface et identification de chaque composant nécessaire au projet LED : carte Arduino Uno R3, LED 5mm, résistance 220Ω, breadboard et fils de connexion. <br> Compréhension de la loi d'Ohm appliquée au calcul de la résistance.
+                            </p>
+                            <div class="session-objectives">
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Créer un compte Tinkercad et naviguer dans l'interface
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Maîtriser les 4 zones : bibliothèque, workspace, éditeur, simulation
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Identifier l'Arduino Uno R3 : broches, alimentation, microcontrôleur
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Comprendre le rôle de la LED : anode (+), cathode (−), polarité
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Calculer la résistance avec la loi d'Ohm : R = (V − Vled) / I
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Décoder les couleurs de résistance (code couleur)
+                                </div>
+                            </div>
+                            <div class="session-tools" style="font-size: 1rem;">
+                                <span class="tool-tag">💻 Ordinateurs individuels</span>
+                                <span class="tool-tag">🔗 tinkercad.com</span>
+                                <span class="tool-tag">📐 Schéma du circuit</span>
+                                <span class="tool-tag">🧮 Calculatrice Ohm</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- DÉJEUNER -->
+                    <div class="timeline-block" data-start="12:30" data-end="13:30">
+                        <div class="timeline-node" aria-hidden="true" style="border-color: var(--gold);"></div>
+                        <div class="lunch-card">
+                            <div class="lunch-icon">🍽️</div>
+                            <h4>PAUSE DÉJEUNER</h4>
+                            <p style="font-size: 1rem;">12h30 — 13h30 · 1 heure de pause repas</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== APRÈS-MIDI ======== -->
+        <section role="region" id="apres-midi" aria-label="Programme de l'après-midi">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">
+                        <i class="fas fa-sun" style="color: var(--accent-orange); font-size: 1.2rem;"></i> APRÈS-MIDI
+                    </div>
+                    <h2 class="section-title">Programme de l'après-midi</h2>
+                    <p class="section-subtitle" style="font-size: 1.3rel;">Réalisation pratique, programmation et bilan de la journée</p>
+                </div>
+
+                <div class="timeline-wrapper">
+
+                    <!-- SESSION 3 -->
+                    <article class="timeline-block" role="article" data-start="13:30" data-end="14:30">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="session-card">
+                            <div class="session-header">
+                                <div>
+                                    <div class="session-time"><i class="fas fa-clock me-2"></i>13h30 — 14h30</div>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="session-duration"><i class="fas fa-hourglass-half"></i> 1h00</span>
+                                    <span class="session-type workshop"><i class="fas fa-tools"></i> Atelier</span>
+                                </div>
+                            </div>
+                            <h3 class="session-title"><i class="fas fa-project-diagram me-2" style="color: var(--success-green);"></i>Montage du circuit LED</h3>
+                            <p class="session-description" style="font-size: 1.1rem;">
+                                Passage de la théorie à la pratique ! <br> Montage étape par étape du circuit LED sur breadboard, d'abord en simulation Tinkercad, puis avec le matériel réel. <br> Compréhension du chemin du courant, câblage méthodique, vérification des connexions et premier test de simulation.
+                            </p>
+                            <div class="session-objectives">
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Comprendre le chemin du courant : Pin 13 → Résistance → LED → GND
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Réaliser le montage sur Tinkercad (simulation virtuelle)
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Reproduire le montage avec le matériel physique réel
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Vérifier chaque connexion avant la mise sous tension
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Identifier et résoudre les erreurs courantes de câblage
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Respecter les consignes de sécurité électronique
+                                </div>
+                            </div>
+                            <div class="session-tools" style="font-size: 1rem;">
+                                <span class="tool-tag">🔌 Kit Arduino Uno R3</span>
+                                <span class="tool-tag">💡 LED 5mm</span>
+                                <span class="tool-tag">⚡ Résistance 220Ω</span>
+                                <span class="tool-tag">🍞 Breadboard</span>
+                                <span class="tool-tag">🔗 Fils Dupont</span>
+                                <span class="tool-tag">🔌 Câble USB</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PAUSE 2 -->
+                    <div class="timeline-block" data-start="14:30" data-end="14:45">
+                        <div class="timeline-node" aria-hidden="true" style="border-color: var(--pause-purple);"></div>
+                        <div class="pause-card">
+                            <div class="pause-icon">
+                                <i class="fas fa-mug-hot"></i>
+                            </div>
+                            <div class="pause-info">
+                                <h4>PAUSE — 14h30 à 14h45</h4>
+                                <p style="font-size: 1rem;">15 minutes de pause — Respirez, vos circuits sont prêts ! 🔋</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SESSION 4 -->
+                    <article class="timeline-block" role="article" data-start="14:45" data-end="16:00">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="session-card">
+                            <div class="session-header">
+                                <div>
+                                    <div class="session-time"><i class="fas fa-clock me-2"></i>14h45 — 16h00</div>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="session-duration"><i class="fas fa-hourglass-half"></i> 1h15</span>
+                                    <span class="session-type practice"><i class="fas fa-code"></i> Code</span>
+                                </div>
+                            </div>
+                            <h3 class="session-title"><i class="fas fa-code me-2" style="color: var(--neon-pink);"></i>Programmation Arduino — Faire clignoter la LED</h3>
+                            <p class="session-description" style="font-size: 1rem;">
+                                Le cœur de la journée : écrire, comprendre et téléverser votre premier programme Arduino. <br> Découverte de la structure du code avec les fonctions setup() et loop(), utilisation de pinMode(), digitalWrite() et delay(). <br> Compilation, téléversement et… la LED clignote !
+                            </p>
+                            <div class="session-objectives">
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Comprendre la structure : setup() (configuration) et loop() (boucle infinie)
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Utiliser pinMode(13, OUTPUT) pour configurer la broche
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Maîtriser digitalWrite(13, HIGH/LOW) pour allumer/éteindre
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Contrôler le temps avec delay() — varier les rythmes
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Compiler (vérifier) et téléverser le code sur l'Arduino
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Expérimenter : SOS en morse, chenillard, effets personnalisés
+                                </div>
+                            </div>
+                            <div class="session-tools" style="font-size: 1rem;">
+                                <span class="tool-tag">💻 IDE Arduino / Tinkercad</span>
+                                <span class="tool-tag">📝 Code commenté</span>
+                                <span class="tool-tag">🔌 Kit Arduino complet</span>
+                                <span class="tool-tag">📖 Aide-mémoire syntaxe</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PAUSE 3 -->
+                    <div class="timeline-block" data-start="16:00" data-end="16:10">
+                        <div class="timeline-node" aria-hidden="true" style="border-color: var(--pause-purple);"></div>
+                        <div class="pause-card">
+                            <div class="pause-icon">
+                                <i class="fas fa-battery-half"></i>
+                            </div>
+                            <div class="pause-info">
+                                <h4>PAUSE — 16h00 à 16h10</h4>
+                                <p style="font-size: 1rem;">10 minutes de pause — Dernière ligne droite ! ⚡</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SESSION 5 -->
+                    <article class="timeline-block" role="article" data-start="16:10" data-end="17:00">
+                        <div class="timeline-node" aria-hidden="true"></div>
+                        <div class="session-card">
+                            <div class="session-header">
+                                <div>
+                                    <div class="session-time"><i class="fas fa-clock me-2"></i>16h10 — 17h00</div>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="session-duration"><i class="fas fa-hourglass-half"></i> 50 min</span>
+                                    <span class="session-type assessment"><i class="fas fa-star"></i> Bilan</span>
+                                </div>
+                            </div>
+                            <h3 class="session-title"><i class="fas fa-users me-2" style="color: var(--gold);"></i>Ressources Arduino & Bilan de la journée</h3>
+                            <p class="session-description" style="font-size: 1rem;">
+                                Exploration de l'écosystème Arduino : forums, GitHub, YouTube, Project Hub et documentation officielle. Discussion sur le rôle du médiateur numérique comme passeur de savoirs technologiques. Bilan collectif, retours d'expérience, questions/réponses et perspectives pour les prochaines séances.
+                            </p>
+                            <div class="session-objectives">
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Découvrir les ressources : Forum Arduino, GitHub, YouTube, Project Hub
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Comprendre la philosophie open source et le partage communautaire
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Envisager les prochains projets : feux tricolores, capteurs, LCD…
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Évaluer ses acquis et identifier les points à approfondir
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Réflexion : comment transmettre Arduino en médiation numérique ?
+                                </div>
+                                <div class="objective-item" style="font-size: 1rem;">
+                                    <i class="fas fa-circle"></i>
+                                    Questions/réponses et clôture de la formation
+                                </div>
+                            </div>
+                            <div class="session-tools" >
+                                <span class="tool-tag">🌐 arduino.cc</span>
+                                <span class="tool-tag">📂 GitHub/GitLab</span>
+                                <span class="tool-tag">🎥 Chaînes YouTube</span>
+                                <span class="tool-tag">📝 Fiche bilan</span>
+                                <span class="tool-tag">💬 Tour de table</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== BILAN / RÉSUMÉ ======== -->
+        <section role="region" id="bilan" aria-label="Résumé de la journée">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">
+                        <i class="fas fa-chart-bar"></i> SYNTHÈSE
+                    </div>
+                    <h2 class="section-title">La journée en chiffres</h2>
+                    <p class="section-subtitle">Vue d'ensemble de votre formation Arduino</p>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background: rgba(0, 240, 255, 0.1);">
+                            <i class="fas fa-clock" style="color: var(--neon-cyan);"></i>
+                        </div>
+                        <div class="summary-number">6h20</div>
+                        <div class="summary-label" style="font-size: 1rem;">de formation effective</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background: rgba(255, 107, 53, 0.1);">
+                            <i class="fas fa-layer-group" style="color: var(--accent-orange);"></i>
+                        </div>
+                        <div class="summary-number">5</div>
+                        <div class="summary-label" style="font-size: 1rem;">sessions pédagogiques</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background: rgba(168, 85, 247, 0.1);">
+                            <i class="fas fa-mug-hot" style="color: var(--pause-purple);"></i>
+                        </div>
+                        <div class="summary-number">3</div>
+                        <div class="summary-label" style="font-size: 1rem;">pauses + 1 déjeuner</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background: rgba(6, 214, 160, 0.1);">
+                            <i class="fas fa-bullseye" style="color: var(--success-green);"></i>
+                        </div>
+                        <div class="summary-number">30</div>
+                        <div class="summary-label" style="font-size: 1rem;">objectifs pédagogiques</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background: rgba(245, 184, 0, 0.1);">
+                            <i class="fas fa-lightbulb" style="color: var(--gold);"></i>
+                        </div>
+                        <div class="summary-number">1</div>
+                        <div class="summary-label" style="font-size: 1rem;">LED qui clignote 🎉</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="footer-brand"><i class="fas fa-microchip me-2" style="color: var(--accent-orange);"></i>MODE 83</div>
+                    <p class="footer-text mt-2" style="font-size: 1rem;">Centre de formation au numérique depuis 1990 — Draguignan, Var (83)</p>
+                    <p class="footer-text" style="font-size: 1rem;">Formation Médiateur Numérique</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 0.95rem; letter-spacing: 1px;">RESSOURCES DU COURS</h5>
+                    <div class="footer-links d-flex flex-column gap-2">
+                        <a href="https://www.arduino.cc/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-2" style="font-size: 0.7rem;"></i>Arduino.cc — Site officiel</a>
+                        <a href="https://www.tinkercad.com/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-2" style="font-size: 0.7rem;"></i>Tinkercad — Simulateur</a>
+                        <a href="https://docs.arduino.cc/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-2" style="font-size: 0.7rem;"></i>Documentation Arduino</a>
+                        <a href="https://forum.arduino.cc/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-2" style="font-size: 0.7rem;"></i>Forum communautaire</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 0.95rem; letter-spacing: 1px;">FORMATEUR</h5>
+                    <p class="footer-text">Jean-Claude Lugo</p>
+                    <p class="footer-text">Formateur & Médiateur Numérique</p>
+                    <p class="footer-text" style="margin-top: 1rem;">
+                        <i class="fas fa-graduation-cap me-2" style="color: var(--success-green);"></i>
+                        Certification Médiateur Numérique — Titre professionnel Niveau 5
+                    </p>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p style="color: #fff; font-size: 1.1rem;">© 2026 MODE 83 — Formation Médiateur Numérique · Arduino Uno R3 : De Tinkercad à la pratique</p>
+                <p style="margin-top: 0.3rem; opacity: 0.6; color: #fff; font-size: 1.05rem;">Déroulé pédagogique interactif · Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut de la page">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap 5.3.0 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/script.js"></script>
+
+    <script>
+    
+    </script>
+</body>
+</html>
